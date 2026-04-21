@@ -1,0 +1,2 @@
+site,switch,trunk_port,allowed_vlans,native_vlan
+SO,S_SO,Fa0/1,"10,20",1

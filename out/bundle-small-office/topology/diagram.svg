@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="996" viewBox="0 0 960 996">
+<rect x="0" y="0" width="960" height="996" fill="#FFFFFF" />
+<text x="40" y="50" font-family="Segoe UI, Arial" font-size="18" fill="#111827">Small Office (Roles-&gt;VLAN, RoaS, DHCP, OSPF)</text>
+<g class="legend">
+<rect x="440" y="50" width="340" height="220" rx="10" ry="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="452" y="68" font-family="Segoe UI, Arial" font-size="13" fill="#111827">Legend</text>
+<rect x="452" y="72" width="18" height="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" />
+<text x="478" y="82" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Router</text>
+<rect x="452" y="90" width="18" height="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2" />
+<text x="478" y="100" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Switch</text>
+<rect x="452" y="108" width="18" height="12" fill="#FEF9C3" stroke="#A16207" stroke-width="2" />
+<text x="478" y="118" font-family="Segoe UI, Arial" font-size="12" fill="#374151">PC</text>
+<text x="452" y="146" font-family="Segoe UI, Arial" font-size="12" fill="#111827">Links</text>
+<line x1="452" y1="158" x2="470" y2="158" stroke="#111827" stroke-width="3" stroke-dasharray="8,4" />
+<text x="478" y="162" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Trunk</text>
+<line x1="452" y1="176" x2="470" y2="176" stroke="#111827" stroke-width="2" />
+<text x="478" y="180" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Access</text>
+<text x="452" y="208" font-family="Segoe UI, Arial" font-size="12" fill="#111827">Cable types</text>
+<line x1="452" y1="220" x2="470" y2="220" stroke="#16A34A" stroke-width="3" />
+<text x="478" y="224" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Straight-through</text>
+<line x1="452" y1="238" x2="470" y2="238" stroke="#F97316" stroke-width="3" />
+<text x="478" y="242" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Crossover</text>
+<line x1="452" y1="256" x2="470" y2="256" stroke="#7C3AED" stroke-width="3" />
+<text x="478" y="260" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Fiber</text>
+<line x1="452" y1="274" x2="470" y2="274" stroke="#DC2626" stroke-width="3" />
+<text x="478" y="278" font-family="Segoe UI, Arial" font-size="12" fill="#374151">Serial</text>
+</g>
+<g class="cabling">
+<rect x="440" y="220" width="340" height="98" rx="10" ry="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="452" y="238" font-family="Segoe UI, Arial" font-size="13" fill="#111827">Cabling summary</text>
+<text x="452" y="256" font-family="Consolas, Courier New" font-size="10" fill="#374151">[Trunk/WAN]</text>
+<text x="452" y="270" font-family="Consolas, Courier New" font-size="10" fill="#374151">R_SO:G0/0 &lt;-&gt; S_SO:Fa0/1 (Straight-through)</text>
+<text x="452" y="284" font-family="Consolas, Courier New" font-size="10" fill="#374151">---</text>
+<text x="452" y="298" font-family="Consolas, Courier New" font-size="10" fill="#374151">[Access]</text>
+<text x="452" y="312" font-family="Consolas, Courier New" font-size="10" fill="#374151">S_SO: Fa0/2..Fa0/11 -&gt; 10 PC(s) (Straight-through)</text>
+</g>
+<g class="sites">
+<g class="site"><rect x="45" y="80" width="350" height="876" rx="12" ry="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2" /><text x="58" y="100" font-family="Segoe UI, Arial" font-size="14" fill="#374151">SITE: SO</text></g>
+</g>
+<g class="role_boxes">
+<rect x="50" y="302" width="320" height="166" rx="10" ry="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="50" y="468" width="320" height="238" rx="10" ry="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" />
+</g>
+<g class="links">
+<line x1="220.0" y1="127.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-dasharray="8,4" />
+<rect x="170.5" y="165.0" width="123" height="16" rx="4" ry="4" fill="#FFFFFF" opacity="0.85" />
+<text x="232.0" y="177.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#111827">G0/0 &lt;-&gt; Fa0/1 [ST]</text>
+<line x1="130.0" y1="345.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="290.0" y1="345.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="130.0" y1="417.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="290.0" y1="417.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="130.0" y1="511.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="290.0" y1="511.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="130.0" y1="583.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="290.0" y1="583.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="130.0" y1="655.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+<line x1="290.0" y1="655.0" x2="220.0" y2="227.0" stroke="#16A34A" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" />
+</g>
+<g class="roles">
+<text x="60" y="316" font-family="Segoe UI, Arial" font-size="12" fill="#4B5563">Guests</text>
+<text x="60" y="482" font-family="Segoe UI, Arial" font-size="12" fill="#4B5563">Staff</text>
+</g>
+<g class="nodes">
+<g class="node"><rect x="60" y="322" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="130.0" y="350.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Guests_01</text></g>
+<g class="node"><rect x="220" y="322" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="290.0" y="350.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Guests_02</text></g>
+<g class="node"><rect x="60" y="394" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="130.0" y="422.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Guests_03</text></g>
+<g class="node"><rect x="220" y="394" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="290.0" y="422.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Guests_04</text></g>
+<g class="node"><rect x="60" y="488" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="130.0" y="516.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_01</text></g>
+<g class="node"><rect x="220" y="488" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="290.0" y="516.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_02</text></g>
+<g class="node"><rect x="60" y="560" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="130.0" y="588.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_03</text></g>
+<g class="node"><rect x="220" y="560" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="290.0" y="588.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_04</text></g>
+<g class="node"><rect x="60" y="632" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="130.0" y="660.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_05</text></g>
+<g class="node"><rect x="220" y="632" width="140" height="46" rx="10" ry="10" fill="#FEF9C3" stroke="#A16207" stroke-width="2" /><text x="290.0" y="660.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">PC_SO_Staff_06</text></g>
+<g class="node"><rect x="140" y="100" width="160" height="54" rx="10" ry="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" /><text x="220.0" y="132.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">R_SO</text></g>
+<g class="node"><rect x="140" y="200" width="160" height="54" rx="10" ry="10" fill="#DCFCE7" stroke="#15803D" stroke-width="2" /><text x="220.0" y="232.0" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#111827">S_SO</text></g>
+</g>
+</svg>

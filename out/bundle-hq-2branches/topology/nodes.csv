@@ -1,0 +1,26 @@
+name,type,model
+S_WAN,switch,Cisco 2960
+R_HQ,router,Cisco 1941
+S_HQ,switch,Cisco 2960
+R_BR1,router,Cisco 1941
+S_BR1,switch,Cisco 2960
+R_BR2,router,Cisco 1941
+S_BR2,switch,Cisco 2960
+PC_HQ_HR_01,pc,PC-PT
+PC_HQ_HR_02,pc,PC-PT
+PC_HQ_IT_01,pc,PC-PT
+PC_HQ_IT_02,pc,PC-PT
+PC_HQ_Sales_01,pc,PC-PT
+PC_HQ_Sales_02,pc,PC-PT
+PC_BR1_HR_01,pc,PC-PT
+PC_BR1_HR_02,pc,PC-PT
+PC_BR1_IT_01,pc,PC-PT
+PC_BR1_IT_02,pc,PC-PT
+PC_BR1_Sales_01,pc,PC-PT
+PC_BR1_Sales_02,pc,PC-PT
+PC_BR2_HR_01,pc,PC-PT
+PC_BR2_HR_02,pc,PC-PT
+PC_BR2_IT_01,pc,PC-PT
+PC_BR2_IT_02,pc,PC-PT
+PC_BR2_Sales_01,pc,PC-PT
+PC_BR2_Sales_02,pc,PC-PT

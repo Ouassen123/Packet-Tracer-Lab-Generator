@@ -1,0 +1,5 @@
+show vlan brief
+Expected key lines:
+- 10 HR
+- 20 IT
+- 30 SALES

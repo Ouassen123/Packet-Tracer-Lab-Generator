@@ -1,0 +1,25 @@
+Lab: lab-11ff3bfaf258 - 0.1
+Name: small_office - 2 VLANs - 4 PCs/VLAN
+Family: small_office
+
+What this bundle contains:
+- topology/nodes.csv
+- topology/links.csv
+- addressing/*.csv
+- configs/final/*.txt
+- configs/checkpoints/*/*.txt
+- validation/checklist.json
+- validation/expected-outputs/*.txt
+
+Packet Tracer build order (recommended):
+1) Create devices from topology/nodes.csv
+2) Cable exactly as topology/links.csv
+3) Apply switch VLAN-only configs (configs/checkpoints/step-03)
+4) Apply switch trunk+access configs (configs/checkpoints/step-04)
+5) Apply router configs without DHCP (configs/checkpoints/step-05)
+6) Apply final router configs with DHCP (configs/final)
+7) Set every PC to DHCP
+
+Validation workflow:
+- Follow validation/checklist.json in order
+- For each item, run its commands and compare to the referenced validation/expected-outputs/*.txt

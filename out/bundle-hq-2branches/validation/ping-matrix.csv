@@ -1,0 +1,3 @@
+from,to,purpose
+PC_HQ_HR_01,PC_HQ_IT_01,Inter-VLAN (same site)
+PC_HQ_HR_01,PC_BR1_HR_01,Same VLAN (cross-site)

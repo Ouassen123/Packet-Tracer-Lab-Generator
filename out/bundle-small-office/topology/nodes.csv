@@ -1,0 +1,13 @@
+name,type,model
+R_SO,router,Cisco 1941
+S_SO,switch,Cisco 2960
+PC_SO_Guests_01,pc,PC-PT
+PC_SO_Guests_02,pc,PC-PT
+PC_SO_Guests_03,pc,PC-PT
+PC_SO_Guests_04,pc,PC-PT
+PC_SO_Staff_01,pc,PC-PT
+PC_SO_Staff_02,pc,PC-PT
+PC_SO_Staff_03,pc,PC-PT
+PC_SO_Staff_04,pc,PC-PT
+PC_SO_Staff_05,pc,PC-PT
+PC_SO_Staff_06,pc,PC-PT

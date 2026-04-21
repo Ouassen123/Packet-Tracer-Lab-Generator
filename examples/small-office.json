@@ -1,0 +1,9 @@
+{
+  "seed": 7,
+  "family": "small_office",
+  "lab_name": "Small Office (Roles->VLAN, RoaS, DHCP, OSPF)",
+  "roles": [
+    {"name": "Staff", "hosts": {"default": 6}},
+    {"name": "Guests", "hosts": {"default": 4}}
+  ]
+}

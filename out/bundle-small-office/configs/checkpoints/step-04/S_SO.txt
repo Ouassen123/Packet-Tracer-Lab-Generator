@@ -1,0 +1,15 @@
+hostname S_SO
+
+vlan 10
+ name GUESTS
+ exit
+
+vlan 20
+ name STAFF
+ exit
+
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+ exit

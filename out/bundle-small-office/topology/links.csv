@@ -1,0 +1,12 @@
+a_device,a_port,b_device,b_port,cable_type
+R_SO,G0/0,S_SO,Fa0/1,straight-through
+PC_SO_Guests_01,Fa0,S_SO,Fa0/2,straight-through
+PC_SO_Guests_02,Fa0,S_SO,Fa0/3,straight-through
+PC_SO_Guests_03,Fa0,S_SO,Fa0/4,straight-through
+PC_SO_Guests_04,Fa0,S_SO,Fa0/5,straight-through
+PC_SO_Staff_01,Fa0,S_SO,Fa0/6,straight-through
+PC_SO_Staff_02,Fa0,S_SO,Fa0/7,straight-through
+PC_SO_Staff_03,Fa0,S_SO,Fa0/8,straight-through
+PC_SO_Staff_04,Fa0,S_SO,Fa0/9,straight-through
+PC_SO_Staff_05,Fa0,S_SO,Fa0/10,straight-through
+PC_SO_Staff_06,Fa0,S_SO,Fa0/11,straight-through

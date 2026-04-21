@@ -1,0 +1,53 @@
+Troubleshooting decision tree (beginner-friendly):
+
+0) If the compiler bundle has preflight errors: fix those first (export would have been blocked).
+1) If a PC cannot get an IP address:
+   - Check DHCP pools on the site router (validation -> DHCP section)
+   - Check access VLAN on the switchport (addressing/vlan-plan.csv + switch access configs)
+2) If PCs in the same VLAN cannot ping their gateway:
+   - Check cabling PC<->Switch and Router<->Switch
+   - Check access VLAN on the PC port
+3) If inter-VLAN ping fails inside a site:
+   - Check trunk allows all VLANs (show interfaces trunk vs expected-outputs)
+   - Check router subinterfaces exist and are up
+4) If cross-site ping fails (hq_branch_wan only):
+   - Check WAN cabling matches wan/wan-port-map.csv
+   - Check OSPF neighbors and OSPF routes
+
+Checklist items (with expected-outputs files):
+
+[Identity & Cabling]
+- small_office_trunk_link: Router-to-switch trunk link is connected
+  Device: S_SO
+  Commands: show interfaces status
+  Expected: validation/expected-outputs/S_SO_show-interfaces-status.txt
+
+[VLAN & Trunk Checks]
+- S_SO_vlans_present: VLANs exist on S_SO
+  Device: S_SO
+  Commands: show vlan brief
+  Expected: validation/expected-outputs/S_SO_show-vlan-brief.txt
+- S_SO_trunk_allows_all_role_vlans: Trunk allows all role VLANs on S_SO
+  Device: S_SO
+  Commands: show interfaces trunk
+  Expected: validation/expected-outputs/S_SO_show-interfaces-trunk.txt
+
+[DHCP Checks]
+- R_SO_dhcp_pools_exist: DHCP pools exist on R_SO
+  Device: R_SO
+  Commands: show ip dhcp pool
+  Expected: validation/expected-outputs/R_SO_show-ip-dhcp-pool.txt
+
+[OSPF Checks]
+- R_SO_ospf_configured: OSPF is configured on R_SO (0 neighbors expected)
+  Device: R_SO
+  Commands: show ip ospf neighbor
+  Expected: validation/expected-outputs/R_SO_show-ip-ospf-neighbor.txt
+- R_SO_ospf_routes_expected_empty: No remote OSPF routes are expected on R_SO
+  Device: R_SO
+  Commands: show ip route ospf
+  Expected: validation/expected-outputs/R_SO_show-ip-route-ospf.txt
+
+[Ping Scoreboard]
+- execute_ping_matrix: Execute ping matrix
+  Device: PC

@@ -1,0 +1,407 @@
+{
+  "context": {
+    "branches": 2,
+    "family": "hq_branch_wan",
+    "ospf": {
+      "area": 0,
+      "process_id": 1
+    },
+    "wan_subnet": "10.254.0.0/24"
+  },
+  "meta": {
+    "generated_at": "2026-04-17T11:43:41Z",
+    "lab_id": "lab-c2134b1e618d",
+    "lab_name": "HQ + 2 Branches (Roles->VLAN, OSPF, DHCP)",
+    "seed": 42,
+    "version": "0.1"
+  },
+  "sections": [
+    {
+      "id": "identity_cabling",
+      "items": [
+        {
+          "commands": [
+            "show interfaces status"
+          ],
+          "common_failures": [
+            "Router connected to wrong WAN switch port"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_WAN_show-interfaces-status.txt"
+          ],
+          "id": "wan_port_map_matches",
+          "next_steps": [
+            "Compare against wan/wan-port-map.csv"
+          ],
+          "title": "WAN switch port map matches branch identities",
+          "where_to_run": {
+            "device": "S_WAN",
+            "type": "switch"
+          },
+          "why_it_matters": "Avoids BR identity swaps and broken OSPF adjacency."
+        }
+      ],
+      "title": "Identity & Cabling"
+    },
+    {
+      "id": "vlan_trunk",
+      "items": [
+        {
+          "commands": [
+            "show vlan brief"
+          ],
+          "common_failures": [
+            "VLAN not created"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_HQ_show-vlan-brief.txt"
+          ],
+          "id": "S_HQ_vlans_present",
+          "next_steps": [
+            "Compare against addressing/role-vlan-mapping.csv"
+          ],
+          "title": "VLANs exist on S_HQ",
+          "where_to_run": {
+            "device": "S_HQ",
+            "type": "switch"
+          },
+          "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+        },
+        {
+          "commands": [
+            "show interfaces trunk"
+          ],
+          "common_failures": [
+            "Allowed VLAN list missing a required VLAN"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_HQ_show-interfaces-trunk.txt"
+          ],
+          "id": "S_HQ_trunk_allows_all_role_vlans",
+          "next_steps": [
+            "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+          ],
+          "title": "Trunk allows all role VLANs on S_HQ",
+          "where_to_run": {
+            "device": "S_HQ",
+            "type": "switch"
+          },
+          "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+        },
+        {
+          "commands": [
+            "show vlan brief"
+          ],
+          "common_failures": [
+            "VLAN not created"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_BR1_show-vlan-brief.txt"
+          ],
+          "id": "S_BR1_vlans_present",
+          "next_steps": [
+            "Compare against addressing/role-vlan-mapping.csv"
+          ],
+          "title": "VLANs exist on S_BR1",
+          "where_to_run": {
+            "device": "S_BR1",
+            "type": "switch"
+          },
+          "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+        },
+        {
+          "commands": [
+            "show interfaces trunk"
+          ],
+          "common_failures": [
+            "Allowed VLAN list missing a required VLAN"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_BR1_show-interfaces-trunk.txt"
+          ],
+          "id": "S_BR1_trunk_allows_all_role_vlans",
+          "next_steps": [
+            "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+          ],
+          "title": "Trunk allows all role VLANs on S_BR1",
+          "where_to_run": {
+            "device": "S_BR1",
+            "type": "switch"
+          },
+          "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+        },
+        {
+          "commands": [
+            "show vlan brief"
+          ],
+          "common_failures": [
+            "VLAN not created"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_BR2_show-vlan-brief.txt"
+          ],
+          "id": "S_BR2_vlans_present",
+          "next_steps": [
+            "Compare against addressing/role-vlan-mapping.csv"
+          ],
+          "title": "VLANs exist on S_BR2",
+          "where_to_run": {
+            "device": "S_BR2",
+            "type": "switch"
+          },
+          "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+        },
+        {
+          "commands": [
+            "show interfaces trunk"
+          ],
+          "common_failures": [
+            "Allowed VLAN list missing a required VLAN"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_BR2_show-interfaces-trunk.txt"
+          ],
+          "id": "S_BR2_trunk_allows_all_role_vlans",
+          "next_steps": [
+            "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+          ],
+          "title": "Trunk allows all role VLANs on S_BR2",
+          "where_to_run": {
+            "device": "S_BR2",
+            "type": "switch"
+          },
+          "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+        }
+      ],
+      "title": "VLAN & Trunk Checks"
+    },
+    {
+      "id": "dhcp",
+      "items": [
+        {
+          "commands": [
+            "show ip dhcp pool"
+          ],
+          "common_failures": [
+            "Wrong pool network or excluded range"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_HQ_show-ip-dhcp-pool.txt"
+          ],
+          "id": "R_HQ_dhcp_pools_exist",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "DHCP pools exist on R_HQ",
+          "where_to_run": {
+            "device": "R_HQ",
+            "type": "router"
+          },
+          "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+        },
+        {
+          "commands": [
+            "show ip dhcp pool"
+          ],
+          "common_failures": [
+            "Wrong pool network or excluded range"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR1_show-ip-dhcp-pool.txt"
+          ],
+          "id": "R_BR1_dhcp_pools_exist",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "DHCP pools exist on R_BR1",
+          "where_to_run": {
+            "device": "R_BR1",
+            "type": "router"
+          },
+          "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+        },
+        {
+          "commands": [
+            "show ip dhcp pool"
+          ],
+          "common_failures": [
+            "Wrong pool network or excluded range"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR2_show-ip-dhcp-pool.txt"
+          ],
+          "id": "R_BR2_dhcp_pools_exist",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "DHCP pools exist on R_BR2",
+          "where_to_run": {
+            "device": "R_BR2",
+            "type": "router"
+          },
+          "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+        }
+      ],
+      "title": "DHCP Checks"
+    },
+    {
+      "id": "ospf",
+      "items": [
+        {
+          "commands": [
+            "show ip ospf neighbor"
+          ],
+          "common_failures": [
+            "WAN interface down",
+            "Missing OSPF network statement"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_HQ_show-ip-ospf-neighbor.txt"
+          ],
+          "id": "R_HQ_ospf_neighbors",
+          "next_steps": [
+            "Compare against plans.ospf_plan in lab.json"
+          ],
+          "title": "OSPF neighbors are FULL on R_HQ",
+          "where_to_run": {
+            "device": "R_HQ",
+            "type": "router"
+          },
+          "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+        },
+        {
+          "commands": [
+            "show ip route ospf"
+          ],
+          "common_failures": [
+            "Not advertising a VLAN subnet"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_HQ_show-ip-route-ospf.txt"
+          ],
+          "id": "R_HQ_ospf_routes",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "OSPF routes include remote VLANs on R_HQ",
+          "where_to_run": {
+            "device": "R_HQ",
+            "type": "router"
+          },
+          "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+        },
+        {
+          "commands": [
+            "show ip ospf neighbor"
+          ],
+          "common_failures": [
+            "WAN interface down",
+            "Missing OSPF network statement"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR1_show-ip-ospf-neighbor.txt"
+          ],
+          "id": "R_BR1_ospf_neighbors",
+          "next_steps": [
+            "Compare against plans.ospf_plan in lab.json"
+          ],
+          "title": "OSPF neighbors are FULL on R_BR1",
+          "where_to_run": {
+            "device": "R_BR1",
+            "type": "router"
+          },
+          "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+        },
+        {
+          "commands": [
+            "show ip route ospf"
+          ],
+          "common_failures": [
+            "Not advertising a VLAN subnet"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR1_show-ip-route-ospf.txt"
+          ],
+          "id": "R_BR1_ospf_routes",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "OSPF routes include remote VLANs on R_BR1",
+          "where_to_run": {
+            "device": "R_BR1",
+            "type": "router"
+          },
+          "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+        },
+        {
+          "commands": [
+            "show ip ospf neighbor"
+          ],
+          "common_failures": [
+            "WAN interface down",
+            "Missing OSPF network statement"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR2_show-ip-ospf-neighbor.txt"
+          ],
+          "id": "R_BR2_ospf_neighbors",
+          "next_steps": [
+            "Compare against plans.ospf_plan in lab.json"
+          ],
+          "title": "OSPF neighbors are FULL on R_BR2",
+          "where_to_run": {
+            "device": "R_BR2",
+            "type": "router"
+          },
+          "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+        },
+        {
+          "commands": [
+            "show ip route ospf"
+          ],
+          "common_failures": [
+            "Not advertising a VLAN subnet"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_BR2_show-ip-route-ospf.txt"
+          ],
+          "id": "R_BR2_ospf_routes",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "OSPF routes include remote VLANs on R_BR2",
+          "where_to_run": {
+            "device": "R_BR2",
+            "type": "router"
+          },
+          "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+        }
+      ],
+      "title": "OSPF Checks"
+    },
+    {
+      "id": "ping_scoreboard",
+      "items": [
+        {
+          "commands": [],
+          "common_failures": [
+            "Wrong VLAN on access port",
+            "Default gateway incorrect"
+          ],
+          "expected_output_files": [],
+          "id": "execute_ping_matrix",
+          "next_steps": [
+            "Use validation/ping-matrix.csv"
+          ],
+          "title": "Execute ping matrix",
+          "where_to_run": {
+            "device": "PC",
+            "type": "pc"
+          },
+          "why_it_matters": "Validates end-to-end connectivity (VLAN, DHCP, OSPF)."
+        }
+      ],
+      "title": "Ping Scoreboard"
+    }
+  ]
+}

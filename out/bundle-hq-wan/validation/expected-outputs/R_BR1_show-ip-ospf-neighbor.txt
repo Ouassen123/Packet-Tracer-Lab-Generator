@@ -1,0 +1,5 @@
+show ip ospf neighbor
+Expected key lines:
+- Router ID: 2.2.2.2
+- Expected neighbor count (WAN): 2
+- WAN subnet: 10.254.0.0/24

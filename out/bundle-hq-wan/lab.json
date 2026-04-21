@@ -1,0 +1,1114 @@
+{
+  "configs": {
+    "checkpoints": {
+      "step-03": {
+        "S_BR1": "hostname S_BR1\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n",
+        "S_BR2": "hostname S_BR2\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n",
+        "S_HQ": "hostname S_HQ\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n"
+      },
+      "step-04": {
+        "S_BR1": "hostname S_BR1\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n",
+        "S_BR2": "hostname S_BR2\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n",
+        "S_HQ": "hostname S_HQ\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n"
+      },
+      "step-05": {
+        "R_BR1": "hostname R_BR1\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.2 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.2.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.2.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.2.30.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 100\n no shutdown\n exit\nrouter ospf 1\n router-id 2.2.2.2\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.2.10.0 0.0.0.255 area 0\n network 10.2.20.0 0.0.0.255 area 0\n network 10.2.30.0 0.0.0.255 area 0\n exit\n",
+        "R_BR2": "hostname R_BR2\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.3 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.3.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.3.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.3.30.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 1\n no shutdown\n exit\nrouter ospf 1\n router-id 3.3.3.3\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.3.10.0 0.0.0.255 area 0\n network 10.3.20.0 0.0.0.255 area 0\n network 10.3.30.0 0.0.0.255 area 0\n exit\n",
+        "R_HQ": "hostname R_HQ\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.1.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.1.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.1.30.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 200\n no shutdown\n exit\nrouter ospf 1\n router-id 1.1.1.1\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.1.10.0 0.0.0.255 area 0\n network 10.1.20.0 0.0.0.255 area 0\n network 10.1.30.0 0.0.0.255 area 0\n exit\n"
+      }
+    },
+    "final": {
+      "R_BR1": "hostname R_BR1\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.2 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.2.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.2.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.2.30.1 255.255.255.0\n no shutdown\n exit\n\nip dhcp excluded-address 10.2.10.1 10.2.10.20\nip dhcp pool VLAN10\n network 10.2.10.0 255.255.255.0\n default-router 10.2.10.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.2.20.1 10.2.20.20\nip dhcp pool VLAN20\n network 10.2.20.0 255.255.255.0\n default-router 10.2.20.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.2.30.1 10.2.30.20\nip dhcp pool VLAN30\n network 10.2.30.0 255.255.255.0\n default-router 10.2.30.1\n dns-server 8.8.8.8\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 100\n no shutdown\n exit\nrouter ospf 1\n router-id 2.2.2.2\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.2.10.0 0.0.0.255 area 0\n network 10.2.20.0 0.0.0.255 area 0\n network 10.2.30.0 0.0.0.255 area 0\n exit\n",
+      "R_BR2": "hostname R_BR2\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.3 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.3.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.3.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.3.30.1 255.255.255.0\n no shutdown\n exit\n\nip dhcp excluded-address 10.3.10.1 10.3.10.20\nip dhcp pool VLAN10\n network 10.3.10.0 255.255.255.0\n default-router 10.3.10.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.3.20.1 10.3.20.20\nip dhcp pool VLAN20\n network 10.3.20.0 255.255.255.0\n default-router 10.3.20.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.3.30.1 10.3.30.20\nip dhcp pool VLAN30\n network 10.3.30.0 255.255.255.0\n default-router 10.3.30.1\n dns-server 8.8.8.8\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 1\n no shutdown\n exit\nrouter ospf 1\n router-id 3.3.3.3\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.3.10.0 0.0.0.255 area 0\n network 10.3.20.0 0.0.0.255 area 0\n network 10.3.30.0 0.0.0.255 area 0\n exit\n",
+      "R_HQ": "hostname R_HQ\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n no shutdown\n exit\n\ninterface GigabitEthernet0/1\n ip address 10.254.0.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 10.1.10.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.20\n encapsulation dot1Q 20\n ip address 10.1.20.1 255.255.255.0\n no shutdown\n exit\n\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 10.1.30.1 255.255.255.0\n no shutdown\n exit\n\nip dhcp excluded-address 10.1.10.1 10.1.10.20\nip dhcp pool VLAN10\n network 10.1.10.0 255.255.255.0\n default-router 10.1.10.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.1.20.1 10.1.20.20\nip dhcp pool VLAN20\n network 10.1.20.0 255.255.255.0\n default-router 10.1.20.1\n dns-server 8.8.8.8\n exit\n\nip dhcp excluded-address 10.1.30.1 10.1.30.20\nip dhcp pool VLAN30\n network 10.1.30.0 255.255.255.0\n default-router 10.1.30.1\n dns-server 8.8.8.8\n exit\n\ninterface GigabitEthernet0/1\n ip ospf priority 200\n no shutdown\n exit\nrouter ospf 1\n router-id 1.1.1.1\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n network 10.254.0.0 0.0.0.255 area 0\n network 10.1.10.0 0.0.0.255 area 0\n network 10.1.20.0 0.0.0.255 area 0\n network 10.1.30.0 0.0.0.255 area 0\n exit\n",
+      "S_BR1": "hostname S_BR1\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n\ninterface Fa0/2\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/3\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/4\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/5\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/6\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n\ninterface Fa0/7\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n",
+      "S_BR2": "hostname S_BR2\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n\ninterface Fa0/2\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/3\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/4\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/5\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/6\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n\ninterface Fa0/7\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n",
+      "S_HQ": "hostname S_HQ\n\nvlan 10\n name HR\n exit\n\nvlan 20\n name IT\n exit\n\nvlan 30\n name SALES\n exit\n\ninterface FastEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30\n no shutdown\n exit\n\ninterface Fa0/2\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/3\n switchport mode access\n switchport access vlan 10\n no shutdown\n exit\n\ninterface Fa0/4\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/5\n switchport mode access\n switchport access vlan 20\n no shutdown\n exit\n\ninterface Fa0/6\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n\ninterface Fa0/7\n switchport mode access\n switchport access vlan 30\n no shutdown\n exit\n"
+    }
+  },
+  "devices": [
+    {
+      "model": "Cisco 2960",
+      "name": "S_WAN",
+      "type": "switch"
+    },
+    {
+      "model": "Cisco 1941",
+      "name": "R_HQ",
+      "type": "router"
+    },
+    {
+      "model": "Cisco 2960",
+      "name": "S_HQ",
+      "type": "switch"
+    },
+    {
+      "model": "Cisco 1941",
+      "name": "R_BR1",
+      "type": "router"
+    },
+    {
+      "model": "Cisco 2960",
+      "name": "S_BR1",
+      "type": "switch"
+    },
+    {
+      "model": "Cisco 1941",
+      "name": "R_BR2",
+      "type": "router"
+    },
+    {
+      "model": "Cisco 2960",
+      "name": "S_BR2",
+      "type": "switch"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_HR_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_HR_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_IT_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_IT_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_Sales_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_HQ_Sales_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_HR_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_HR_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_IT_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_IT_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_Sales_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR1_Sales_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_HR_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_HR_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_IT_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_IT_02",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_Sales_01",
+      "type": "pc"
+    },
+    {
+      "model": "PC-PT",
+      "name": "PC_BR2_Sales_02",
+      "type": "pc"
+    }
+  ],
+  "links": [
+    {
+      "a_device": "R_HQ",
+      "a_port": "G0/0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/1",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "R_HQ",
+      "a_port": "G0/1",
+      "b_device": "S_WAN",
+      "b_port": "Fa0/1",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "R_BR1",
+      "a_port": "G0/0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/1",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "R_BR1",
+      "a_port": "G0/1",
+      "b_device": "S_WAN",
+      "b_port": "Fa0/2",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "R_BR2",
+      "a_port": "G0/0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/1",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "R_BR2",
+      "a_port": "G0/1",
+      "b_device": "S_WAN",
+      "b_port": "Fa0/3",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_HR_01",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/2",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_HR_02",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/3",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_IT_01",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/4",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_IT_02",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/5",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_Sales_01",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/6",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_HQ_Sales_02",
+      "a_port": "Fa0",
+      "b_device": "S_HQ",
+      "b_port": "Fa0/7",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_HR_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/2",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_HR_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/3",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_IT_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/4",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_IT_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/5",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_Sales_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/6",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR1_Sales_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR1",
+      "b_port": "Fa0/7",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_HR_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/2",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_HR_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/3",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_IT_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/4",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_IT_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/5",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_Sales_01",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/6",
+      "cable_type": "straight-through"
+    },
+    {
+      "a_device": "PC_BR2_Sales_02",
+      "a_port": "Fa0",
+      "b_device": "S_BR2",
+      "b_port": "Fa0/7",
+      "cable_type": "straight-through"
+    }
+  ],
+  "meta": {
+    "generated_at": "2026-04-17T11:43:41Z",
+    "lab_id": "lab-c2134b1e618d",
+    "seed": 42,
+    "version": "0.1"
+  },
+  "plans": {
+    "ip_plan": [
+      {
+        "dhcp": "enabled",
+        "gateway": "10.1.10.1",
+        "role": "HR",
+        "site": "HQ",
+        "subnet": "10.1.10.0/24",
+        "vlan_id": 10
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.1.20.1",
+        "role": "IT",
+        "site": "HQ",
+        "subnet": "10.1.20.0/24",
+        "vlan_id": 20
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.1.30.1",
+        "role": "Sales",
+        "site": "HQ",
+        "subnet": "10.1.30.0/24",
+        "vlan_id": 30
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.2.10.1",
+        "role": "HR",
+        "site": "BR1",
+        "subnet": "10.2.10.0/24",
+        "vlan_id": 10
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.2.20.1",
+        "role": "IT",
+        "site": "BR1",
+        "subnet": "10.2.20.0/24",
+        "vlan_id": 20
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.2.30.1",
+        "role": "Sales",
+        "site": "BR1",
+        "subnet": "10.2.30.0/24",
+        "vlan_id": 30
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.3.10.1",
+        "role": "HR",
+        "site": "BR2",
+        "subnet": "10.3.10.0/24",
+        "vlan_id": 10
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.3.20.1",
+        "role": "IT",
+        "site": "BR2",
+        "subnet": "10.3.20.0/24",
+        "vlan_id": 20
+      },
+      {
+        "dhcp": "enabled",
+        "gateway": "10.3.30.1",
+        "role": "Sales",
+        "site": "BR2",
+        "subnet": "10.3.30.0/24",
+        "vlan_id": 30
+      }
+    ],
+    "ospf_plan": [
+      {
+        "area": 0,
+        "process_id": 1,
+        "router": "R_HQ",
+        "site_vlans": [
+          "10.1.10.0/24",
+          "10.1.20.0/24",
+          "10.1.30.0/24"
+        ],
+        "wan_subnet": "10.254.0.0/24"
+      },
+      {
+        "area": 0,
+        "process_id": 1,
+        "router": "R_BR1",
+        "site_vlans": [
+          "10.2.10.0/24",
+          "10.2.20.0/24",
+          "10.2.30.0/24"
+        ],
+        "wan_subnet": "10.254.0.0/24"
+      },
+      {
+        "area": 0,
+        "process_id": 1,
+        "router": "R_BR2",
+        "site_vlans": [
+          "10.3.10.0/24",
+          "10.3.20.0/24",
+          "10.3.30.0/24"
+        ],
+        "wan_subnet": "10.254.0.0/24"
+      }
+    ],
+    "role_vlan_mapping": [
+      {
+        "role": "HR",
+        "vlan_id": 10
+      },
+      {
+        "role": "IT",
+        "vlan_id": 20
+      },
+      {
+        "role": "Sales",
+        "vlan_id": 30
+      }
+    ],
+    "trunk_plan": [
+      {
+        "allowed_vlans": "10,20,30",
+        "native_vlan": 1,
+        "site": "HQ",
+        "switch": "S_HQ",
+        "trunk_port": "Fa0/1"
+      },
+      {
+        "allowed_vlans": "10,20,30",
+        "native_vlan": 1,
+        "site": "BR1",
+        "switch": "S_BR1",
+        "trunk_port": "Fa0/1"
+      },
+      {
+        "allowed_vlans": "10,20,30",
+        "native_vlan": 1,
+        "site": "BR2",
+        "switch": "S_BR2",
+        "trunk_port": "Fa0/1"
+      }
+    ],
+    "vlan_plan": [
+      {
+        "access_port": "Fa0/2",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_HR_01",
+        "role": "HR",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/3",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_HR_02",
+        "role": "HR",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/4",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_IT_01",
+        "role": "IT",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/5",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_IT_02",
+        "role": "IT",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/6",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_Sales_01",
+        "role": "Sales",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 30
+      },
+      {
+        "access_port": "Fa0/7",
+        "addressing": "dhcp",
+        "pc": "PC_HQ_Sales_02",
+        "role": "Sales",
+        "site": "HQ",
+        "switch": "S_HQ",
+        "vlan_id": 30
+      },
+      {
+        "access_port": "Fa0/2",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_HR_01",
+        "role": "HR",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/3",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_HR_02",
+        "role": "HR",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/4",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_IT_01",
+        "role": "IT",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/5",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_IT_02",
+        "role": "IT",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/6",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_Sales_01",
+        "role": "Sales",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 30
+      },
+      {
+        "access_port": "Fa0/7",
+        "addressing": "dhcp",
+        "pc": "PC_BR1_Sales_02",
+        "role": "Sales",
+        "site": "BR1",
+        "switch": "S_BR1",
+        "vlan_id": 30
+      },
+      {
+        "access_port": "Fa0/2",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_HR_01",
+        "role": "HR",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/3",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_HR_02",
+        "role": "HR",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 10
+      },
+      {
+        "access_port": "Fa0/4",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_IT_01",
+        "role": "IT",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/5",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_IT_02",
+        "role": "IT",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 20
+      },
+      {
+        "access_port": "Fa0/6",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_Sales_01",
+        "role": "Sales",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 30
+      },
+      {
+        "access_port": "Fa0/7",
+        "addressing": "dhcp",
+        "pc": "PC_BR2_Sales_02",
+        "role": "Sales",
+        "site": "BR2",
+        "switch": "S_BR2",
+        "vlan_id": 30
+      }
+    ],
+    "wan_port_map": [
+      {
+        "router": "R_HQ",
+        "router_iface": "G0/1",
+        "site": "HQ",
+        "wan_ip": "10.254.0.1",
+        "wan_subnet": "10.254.0.0/24",
+        "wan_switch": "S_WAN",
+        "wan_switch_port": "Fa0/1"
+      },
+      {
+        "router": "R_BR1",
+        "router_iface": "G0/1",
+        "site": "BR1",
+        "wan_ip": "10.254.0.2",
+        "wan_subnet": "10.254.0.0/24",
+        "wan_switch": "S_WAN",
+        "wan_switch_port": "Fa0/2"
+      },
+      {
+        "router": "R_BR2",
+        "router_iface": "G0/1",
+        "site": "BR2",
+        "wan_ip": "10.254.0.3",
+        "wan_subnet": "10.254.0.0/24",
+        "wan_switch": "S_WAN",
+        "wan_switch_port": "Fa0/3"
+      }
+    ]
+  },
+  "requirements": {
+    "branches": 2,
+    "family": "hq_branch_wan",
+    "models": {
+      "pc": "PC-PT",
+      "router": "Cisco 1941",
+      "switch": "Cisco 2960"
+    },
+    "pc_addressing": "dhcp-only",
+    "roles": [
+      "HR",
+      "IT",
+      "Sales"
+    ],
+    "wan_subnet": "10.254.0.0/24"
+  },
+  "validation": {
+    "checklist": {
+      "context": {
+        "branches": 2,
+        "family": "hq_branch_wan",
+        "ospf": {
+          "area": 0,
+          "process_id": 1
+        },
+        "wan_subnet": "10.254.0.0/24"
+      },
+      "meta": {
+        "generated_at": "2026-04-17T11:43:41Z",
+        "lab_id": "lab-c2134b1e618d",
+        "lab_name": "HQ + 2 Branches (Roles->VLAN, OSPF, DHCP)",
+        "seed": 42,
+        "version": "0.1"
+      },
+      "sections": [
+        {
+          "id": "identity_cabling",
+          "items": [
+            {
+              "commands": [
+                "show interfaces status"
+              ],
+              "common_failures": [
+                "Router connected to wrong WAN switch port"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_WAN_show-interfaces-status.txt"
+              ],
+              "id": "wan_port_map_matches",
+              "next_steps": [
+                "Compare against wan/wan-port-map.csv"
+              ],
+              "title": "WAN switch port map matches branch identities",
+              "where_to_run": {
+                "device": "S_WAN",
+                "type": "switch"
+              },
+              "why_it_matters": "Avoids BR identity swaps and broken OSPF adjacency."
+            }
+          ],
+          "title": "Identity & Cabling"
+        },
+        {
+          "id": "vlan_trunk",
+          "items": [
+            {
+              "commands": [
+                "show vlan brief"
+              ],
+              "common_failures": [
+                "VLAN not created"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_HQ_show-vlan-brief.txt"
+              ],
+              "id": "S_HQ_vlans_present",
+              "next_steps": [
+                "Compare against addressing/role-vlan-mapping.csv"
+              ],
+              "title": "VLANs exist on S_HQ",
+              "where_to_run": {
+                "device": "S_HQ",
+                "type": "switch"
+              },
+              "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+            },
+            {
+              "commands": [
+                "show interfaces trunk"
+              ],
+              "common_failures": [
+                "Allowed VLAN list missing a required VLAN"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_HQ_show-interfaces-trunk.txt"
+              ],
+              "id": "S_HQ_trunk_allows_all_role_vlans",
+              "next_steps": [
+                "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+              ],
+              "title": "Trunk allows all role VLANs on S_HQ",
+              "where_to_run": {
+                "device": "S_HQ",
+                "type": "switch"
+              },
+              "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+            },
+            {
+              "commands": [
+                "show vlan brief"
+              ],
+              "common_failures": [
+                "VLAN not created"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_BR1_show-vlan-brief.txt"
+              ],
+              "id": "S_BR1_vlans_present",
+              "next_steps": [
+                "Compare against addressing/role-vlan-mapping.csv"
+              ],
+              "title": "VLANs exist on S_BR1",
+              "where_to_run": {
+                "device": "S_BR1",
+                "type": "switch"
+              },
+              "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+            },
+            {
+              "commands": [
+                "show interfaces trunk"
+              ],
+              "common_failures": [
+                "Allowed VLAN list missing a required VLAN"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_BR1_show-interfaces-trunk.txt"
+              ],
+              "id": "S_BR1_trunk_allows_all_role_vlans",
+              "next_steps": [
+                "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+              ],
+              "title": "Trunk allows all role VLANs on S_BR1",
+              "where_to_run": {
+                "device": "S_BR1",
+                "type": "switch"
+              },
+              "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+            },
+            {
+              "commands": [
+                "show vlan brief"
+              ],
+              "common_failures": [
+                "VLAN not created"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_BR2_show-vlan-brief.txt"
+              ],
+              "id": "S_BR2_vlans_present",
+              "next_steps": [
+                "Compare against addressing/role-vlan-mapping.csv"
+              ],
+              "title": "VLANs exist on S_BR2",
+              "where_to_run": {
+                "device": "S_BR2",
+                "type": "switch"
+              },
+              "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+            },
+            {
+              "commands": [
+                "show interfaces trunk"
+              ],
+              "common_failures": [
+                "Allowed VLAN list missing a required VLAN"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/S_BR2_show-interfaces-trunk.txt"
+              ],
+              "id": "S_BR2_trunk_allows_all_role_vlans",
+              "next_steps": [
+                "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+              ],
+              "title": "Trunk allows all role VLANs on S_BR2",
+              "where_to_run": {
+                "device": "S_BR2",
+                "type": "switch"
+              },
+              "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+            }
+          ],
+          "title": "VLAN & Trunk Checks"
+        },
+        {
+          "id": "dhcp",
+          "items": [
+            {
+              "commands": [
+                "show ip dhcp pool"
+              ],
+              "common_failures": [
+                "Wrong pool network or excluded range"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_HQ_show-ip-dhcp-pool.txt"
+              ],
+              "id": "R_HQ_dhcp_pools_exist",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "DHCP pools exist on R_HQ",
+              "where_to_run": {
+                "device": "R_HQ",
+                "type": "router"
+              },
+              "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+            },
+            {
+              "commands": [
+                "show ip dhcp pool"
+              ],
+              "common_failures": [
+                "Wrong pool network or excluded range"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR1_show-ip-dhcp-pool.txt"
+              ],
+              "id": "R_BR1_dhcp_pools_exist",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "DHCP pools exist on R_BR1",
+              "where_to_run": {
+                "device": "R_BR1",
+                "type": "router"
+              },
+              "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+            },
+            {
+              "commands": [
+                "show ip dhcp pool"
+              ],
+              "common_failures": [
+                "Wrong pool network or excluded range"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR2_show-ip-dhcp-pool.txt"
+              ],
+              "id": "R_BR2_dhcp_pools_exist",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "DHCP pools exist on R_BR2",
+              "where_to_run": {
+                "device": "R_BR2",
+                "type": "router"
+              },
+              "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+            }
+          ],
+          "title": "DHCP Checks"
+        },
+        {
+          "id": "ospf",
+          "items": [
+            {
+              "commands": [
+                "show ip ospf neighbor"
+              ],
+              "common_failures": [
+                "WAN interface down",
+                "Missing OSPF network statement"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_HQ_show-ip-ospf-neighbor.txt"
+              ],
+              "id": "R_HQ_ospf_neighbors",
+              "next_steps": [
+                "Compare against plans.ospf_plan in lab.json"
+              ],
+              "title": "OSPF neighbors are FULL on R_HQ",
+              "where_to_run": {
+                "device": "R_HQ",
+                "type": "router"
+              },
+              "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+            },
+            {
+              "commands": [
+                "show ip route ospf"
+              ],
+              "common_failures": [
+                "Not advertising a VLAN subnet"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_HQ_show-ip-route-ospf.txt"
+              ],
+              "id": "R_HQ_ospf_routes",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "OSPF routes include remote VLANs on R_HQ",
+              "where_to_run": {
+                "device": "R_HQ",
+                "type": "router"
+              },
+              "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+            },
+            {
+              "commands": [
+                "show ip ospf neighbor"
+              ],
+              "common_failures": [
+                "WAN interface down",
+                "Missing OSPF network statement"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR1_show-ip-ospf-neighbor.txt"
+              ],
+              "id": "R_BR1_ospf_neighbors",
+              "next_steps": [
+                "Compare against plans.ospf_plan in lab.json"
+              ],
+              "title": "OSPF neighbors are FULL on R_BR1",
+              "where_to_run": {
+                "device": "R_BR1",
+                "type": "router"
+              },
+              "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+            },
+            {
+              "commands": [
+                "show ip route ospf"
+              ],
+              "common_failures": [
+                "Not advertising a VLAN subnet"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR1_show-ip-route-ospf.txt"
+              ],
+              "id": "R_BR1_ospf_routes",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "OSPF routes include remote VLANs on R_BR1",
+              "where_to_run": {
+                "device": "R_BR1",
+                "type": "router"
+              },
+              "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+            },
+            {
+              "commands": [
+                "show ip ospf neighbor"
+              ],
+              "common_failures": [
+                "WAN interface down",
+                "Missing OSPF network statement"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR2_show-ip-ospf-neighbor.txt"
+              ],
+              "id": "R_BR2_ospf_neighbors",
+              "next_steps": [
+                "Compare against plans.ospf_plan in lab.json"
+              ],
+              "title": "OSPF neighbors are FULL on R_BR2",
+              "where_to_run": {
+                "device": "R_BR2",
+                "type": "router"
+              },
+              "why_it_matters": "Without OSPF neighbors, sites cannot route to each other."
+            },
+            {
+              "commands": [
+                "show ip route ospf"
+              ],
+              "common_failures": [
+                "Not advertising a VLAN subnet"
+              ],
+              "expected_output_files": [
+                "validation/expected-outputs/R_BR2_show-ip-route-ospf.txt"
+              ],
+              "id": "R_BR2_ospf_routes",
+              "next_steps": [
+                "Compare against addressing/ip-plan.csv"
+              ],
+              "title": "OSPF routes include remote VLANs on R_BR2",
+              "where_to_run": {
+                "device": "R_BR2",
+                "type": "router"
+              },
+              "why_it_matters": "Even with neighbors up, missing routes means missing advertisements."
+            }
+          ],
+          "title": "OSPF Checks"
+        },
+        {
+          "id": "ping_scoreboard",
+          "items": [
+            {
+              "commands": [],
+              "common_failures": [
+                "Wrong VLAN on access port",
+                "Default gateway incorrect"
+              ],
+              "expected_output_files": [],
+              "id": "execute_ping_matrix",
+              "next_steps": [
+                "Use validation/ping-matrix.csv"
+              ],
+              "title": "Execute ping matrix",
+              "where_to_run": {
+                "device": "PC",
+                "type": "pc"
+              },
+              "why_it_matters": "Validates end-to-end connectivity (VLAN, DHCP, OSPF)."
+            }
+          ],
+          "title": "Ping Scoreboard"
+        }
+      ]
+    },
+    "ping_matrix": [
+      {
+        "from": "PC_HQ_HR_01",
+        "purpose": "Inter-VLAN (same site)",
+        "to": "PC_HQ_IT_01"
+      },
+      {
+        "from": "PC_HQ_HR_01",
+        "purpose": "Same VLAN (cross-site)",
+        "to": "PC_BR1_HR_01"
+      }
+    ],
+    "preflight": {
+      "errors": [],
+      "status": "pass"
+    }
+  }
+}

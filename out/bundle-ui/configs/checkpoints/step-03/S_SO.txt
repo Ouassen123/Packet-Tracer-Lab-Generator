@@ -1,0 +1,9 @@
+hostname S_SO
+
+vlan 10
+ name VLAN1
+ exit
+
+vlan 20
+ name VLAN2
+ exit

@@ -1,0 +1,143 @@
+{
+  "files": [
+    {
+      "bytes": 114,
+      "path": "README.txt",
+      "sha256": "53c9502b3226f4ad5786942bfd9a3cc9b53af28b631a92bbe0df1926b8341ff4"
+    },
+    {
+      "bytes": 127,
+      "path": "addressing/ip-plan.csv",
+      "sha256": "2612ed37cce58d69380ce3e3e8cd8f80c2472d48ee1adaa3e90ffd636431d537"
+    },
+    {
+      "bytes": 34,
+      "path": "addressing/role-vlan-mapping.csv",
+      "sha256": "3652ad38c546d0bfc15e3974470bd8a57dfc80eb23f08bfffdf88f60fd67e6ca"
+    },
+    {
+      "bytes": 75,
+      "path": "addressing/trunk-plan.csv",
+      "sha256": "a05762dfaeaf8bb8c889259ea9882aa54b40d417999e9c751e5338cc762d5fac"
+    },
+    {
+      "bytes": 404,
+      "path": "addressing/vlan-plan.csv",
+      "sha256": "f6884485fde253ef16644cf25ad8729b82562b6368309c09e16465ab1a5a018a"
+    },
+    {
+      "bytes": 77,
+      "path": "configs/checkpoints/step-03/S_SO.txt",
+      "sha256": "abdc358b511508f0e985600789bc1e93e34c24469bb6ed26d1b749b5bdda4b2d"
+    },
+    {
+      "bytes": 189,
+      "path": "configs/checkpoints/step-04/S_SO.txt",
+      "sha256": "4c57a2b1653cb8cbf6272ef366a00c9befab8234a3bab1ce5b0cf1fa1437ad62"
+    },
+    {
+      "bytes": 513,
+      "path": "configs/checkpoints/step-05/R_SO.txt",
+      "sha256": "46afbd11d5cd15061f2a2d886719dbc6296d19e0b3c5fc762c3981bba69550f3"
+    },
+    {
+      "bytes": 831,
+      "path": "configs/final/R_SO.txt",
+      "sha256": "55151151ae5de0e826ee1306e4f9bf60a03c71809907ca369aba8eacf4c8e0f9"
+    },
+    {
+      "bytes": 933,
+      "path": "configs/final/S_SO.txt",
+      "sha256": "003a13aedee6f490680cfac59a63fe7e4af40663496213493019044b748bb8bb"
+    },
+    {
+      "bytes": 886,
+      "path": "docs/START-HERE.txt",
+      "sha256": "9a8db20fd2dae54e00303f6a57dd7386d3ed31f4ded12723d4e1d0701f81e798"
+    },
+    {
+      "bytes": 2137,
+      "path": "docs/TROUBLESHOOTING.txt",
+      "sha256": "c3b2db7a1c1bafa51ae774ca5bdb11675b12cddf42449ef3018bbe9bbcc31288"
+    },
+    {
+      "bytes": 14888,
+      "path": "lab.json",
+      "sha256": "c6daadc74074d749108b4fb4332a000d877168bad92ad2a8b021128cb64cac87"
+    },
+    {
+      "bytes": 303,
+      "path": "topology/links.csv",
+      "sha256": "ec7dc15790b9b81a5b63224308fe368be13153b340dac9d2f56c04e926309945"
+    },
+    {
+      "bytes": 265,
+      "path": "topology/nodes.csv",
+      "sha256": "a4b9dab696119fa0db05d9b8e07b687a8a0e3f31e422975e2ea8958fc0a6802b"
+    },
+    {
+      "bytes": 5738,
+      "path": "validation/checklist.json",
+      "sha256": "bcf3031256451e4ebdd7a8abe6fe2bf7de2df471fd49bab3658aba1675107b02"
+    },
+    {
+      "bytes": 116,
+      "path": "validation/expected-outputs/R_SO_show-ip-dhcp-pool.txt",
+      "sha256": "a2558f2963c82dd9dbc2040531867a7c6a21b59c2aec448dc3e3213ccae91c18"
+    },
+    {
+      "bytes": 128,
+      "path": "validation/expected-outputs/R_SO_show-ip-interface-brief.txt",
+      "sha256": "589d13e208d85601dac74bf1374767b17787d2121b96b073b4be836c9d98285a"
+    },
+    {
+      "bytes": 116,
+      "path": "validation/expected-outputs/R_SO_show-ip-ospf-neighbor.txt",
+      "sha256": "708655ef23420dc7f9ba06c82275ecf4d8b8894805d1135c45fdc0baf8c2a39a"
+    },
+    {
+      "bytes": 99,
+      "path": "validation/expected-outputs/R_SO_show-ip-route-ospf.txt",
+      "sha256": "bb1c4581aec5f8d6d7f08fd6b5bc32adfeb1d4cf05fdccfad1f73c94e74b70f2"
+    },
+    {
+      "bytes": 82,
+      "path": "validation/expected-outputs/S_SO_show-interfaces-status.txt",
+      "sha256": "23a39afababd57c7e2b8588796a51297302a4f568ea47b0142a86d634425eef6"
+    },
+    {
+      "bytes": 89,
+      "path": "validation/expected-outputs/S_SO_show-interfaces-trunk.txt",
+      "sha256": "9593a9b697c27d49f46afd5158094f236ae4a73d6d6ecc2074621c4e2b77256f"
+    },
+    {
+      "bytes": 62,
+      "path": "validation/expected-outputs/S_SO_show-vlan-brief.txt",
+      "sha256": "3e77de68eaa47a85836683ffb39cb080762db55c5ca4590b9f57d57ebf1551b1"
+    },
+    {
+      "bytes": 71,
+      "path": "validation/ping-matrix.csv",
+      "sha256": "4a6c7f1f12e06a9441aaf602b4787b5872588df7915bc0904828ced556d8f2cb"
+    },
+    {
+      "bytes": 41,
+      "path": "validation/preflight-report.json",
+      "sha256": "10a735cd1e3e35ba07a8c96f981bfc899e70a4bbed9843c6645933155f8e7631"
+    },
+    {
+      "bytes": 0,
+      "path": "wan/wan-port-map.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "hash": {
+    "algorithm": "sha256"
+  },
+  "meta": {
+    "family": "small_office",
+    "generated_at": "2026-04-17T09:42:43Z",
+    "lab_id": "lab-11ff3bfaf258",
+    "version": "0.1"
+  }
+}

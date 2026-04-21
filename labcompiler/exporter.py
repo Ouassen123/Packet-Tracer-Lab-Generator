@@ -1,0 +1,138 @@
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+import shutil
+
+from .bundle_docs import generate_bundle_docs
+from .diagram import generate_topology_svg
+from .expected_outputs import generate_expected_outputs
+from .manifest import write_manifest
+from .models import Lab
+from .synthesizer import SynthesizedConfigs
+
+
+def _ensure_empty_or_create(dir_path: Path, overwrite: bool) -> None:
+    if dir_path.exists() and overwrite:
+        shutil.rmtree(dir_path)
+
+    dir_path.mkdir(parents=True, exist_ok=True)
+    if any(dir_path.iterdir()):
+        raise ValueError(f"Output directory is not empty: {dir_path}")
+
+
+def _write_csv(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        path.write_text("", encoding="utf-8")
+        return
+
+    fieldnames = list(rows[0].keys())
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def export_bundle(
+    lab: Lab,
+    preflight_report: dict,
+    configs: SynthesizedConfigs,
+    out_dir: Path,
+    overwrite: bool = False,
+) -> Path:
+    _ensure_empty_or_create(out_dir, overwrite=overwrite)
+
+    (out_dir / "docs").mkdir(parents=True, exist_ok=True)
+
+    (out_dir / "configs" / "final").mkdir(parents=True, exist_ok=True)
+    (out_dir / "configs" / "checkpoints").mkdir(parents=True, exist_ok=True)
+
+    (out_dir / "topology").mkdir(parents=True, exist_ok=True)
+
+    (out_dir / "lab.json").write_text(
+        json.dumps(
+            {
+                "meta": lab.meta,
+                "requirements": lab.requirements,
+                "devices": [d.__dict__ for d in lab.devices],
+                "links": [l.__dict__ for l in lab.links],
+                "configs": {
+                    "final": configs.final,
+                    "checkpoints": configs.checkpoints,
+                },
+                "plans": {
+                    "role_vlan_mapping": [m.__dict__ for m in lab.role_vlan_mapping],
+                    "vlan_plan": lab.vlan_plan,
+                    "trunk_plan": lab.trunk_plan,
+                    "wan_port_map": lab.wan_port_map,
+                    "ospf_plan": lab.ospf_plan,
+                    "ip_plan": lab.ip_plan,
+                },
+                "validation": {
+                    "checklist": lab.checklist,
+                    "ping_matrix": lab.ping_matrix,
+                    "preflight": preflight_report,
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        ),
+        encoding="utf-8",
+    )
+
+    _write_csv(out_dir / "topology" / "nodes.csv", [d.__dict__ for d in lab.devices])
+    _write_csv(out_dir / "topology" / "links.csv", [l.__dict__ for l in lab.links])
+    (out_dir / "topology" / "diagram.svg").write_text(generate_topology_svg(lab), encoding="utf-8")
+
+    _write_csv(out_dir / "wan" / "wan-port-map.csv", lab.wan_port_map)
+    _write_csv(
+        out_dir / "addressing" / "role-vlan-mapping.csv",
+        [m.__dict__ for m in lab.role_vlan_mapping],
+    )
+    _write_csv(out_dir / "addressing" / "vlan-plan.csv", lab.vlan_plan)
+    _write_csv(out_dir / "addressing" / "trunk-plan.csv", lab.trunk_plan)
+    _write_csv(out_dir / "addressing" / "ip-plan.csv", lab.ip_plan)
+
+    (out_dir / "validation").mkdir(parents=True, exist_ok=True)
+    (out_dir / "validation" / "expected-outputs").mkdir(parents=True, exist_ok=True)
+    (out_dir / "validation" / "checklist.json").write_text(
+        json.dumps(lab.checklist, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
+    _write_csv(out_dir / "validation" / "ping-matrix.csv", lab.ping_matrix)
+    (out_dir / "validation" / "preflight-report.json").write_text(
+        json.dumps(preflight_report, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
+
+    expected_files = generate_expected_outputs(lab)
+    for rel_path, contents in expected_files.items():
+        target = out_dir / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(contents, encoding="utf-8")
+
+    docs_files = generate_bundle_docs(lab)
+    for rel_path, contents in docs_files.items():
+        target = out_dir / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(contents, encoding="utf-8")
+
+    for device_name, cfg in configs.final.items():
+        (out_dir / "configs" / "final" / f"{device_name}.txt").write_text(cfg, encoding="utf-8")
+
+    for step_name, step_cfgs in configs.checkpoints.items():
+        step_dir = out_dir / "configs" / "checkpoints" / step_name
+        step_dir.mkdir(parents=True, exist_ok=True)
+        for device_name, cfg in step_cfgs.items():
+            (step_dir / f"{device_name}.txt").write_text(cfg, encoding="utf-8")
+
+    (out_dir / "README.txt").write_text(
+        "This bundle was generated by labcompiler. Open it in Packet Tracer by recreating the topology and pasting configs.",
+        encoding="utf-8",
+    )
+
+    write_manifest(out_dir=out_dir, lab=lab)
+
+    return out_dir

@@ -1,0 +1,5 @@
+show ip dhcp pool
+Expected key lines:
+- Pool VLAN10 (network 10.3.10.0/24)
+- Pool VLAN20 (network 10.3.20.0/24)
+- Pool VLAN30 (network 10.3.30.0/24)

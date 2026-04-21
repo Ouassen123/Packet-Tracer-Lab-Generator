@@ -1,0 +1,4 @@
+show ip interface brief
+Expected key lines:
+- GigabitEthernet0/0.10 10.1.10.1 up up
+- GigabitEthernet0/0.20 10.1.20.1 up up

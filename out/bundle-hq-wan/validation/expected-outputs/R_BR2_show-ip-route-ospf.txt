@@ -1,0 +1,3 @@
+show ip route ospf
+Expected key lines:
+- Remote site VLAN subnets should appear as O routes

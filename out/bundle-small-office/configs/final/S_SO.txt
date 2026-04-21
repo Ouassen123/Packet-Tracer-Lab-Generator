@@ -1,0 +1,75 @@
+hostname S_SO
+
+vlan 10
+ name GUESTS
+ exit
+
+vlan 20
+ name STAFF
+ exit
+
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ no shutdown
+ exit
+
+interface Fa0/2
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+
+interface Fa0/3
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+
+interface Fa0/4
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+
+interface Fa0/5
+ switchport mode access
+ switchport access vlan 10
+ no shutdown
+ exit
+
+interface Fa0/10
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface Fa0/11
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface Fa0/6
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface Fa0/7
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface Fa0/8
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit
+
+interface Fa0/9
+ switchport mode access
+ switchport access vlan 20
+ no shutdown
+ exit

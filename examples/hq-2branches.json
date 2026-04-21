@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "family": "hq_branch_wan",
+  "branches": 2,
+  "lab_name": "HQ + 2 Branches (Roles->VLAN, OSPF, DHCP)",
+  "roles": [
+    "Sales",
+    "HR",
+    "IT"
+  ]
+}

@@ -1,0 +1,4 @@
+site,switch,trunk_port,allowed_vlans,native_vlan
+HQ,S_HQ,Fa0/1,"10,20,30",1
+BR1,S_BR1,Fa0/1,"10,20,30",1
+BR2,S_BR2,Fa0/1,"10,20,30",1

@@ -1,0 +1,93 @@
+Troubleshooting decision tree (beginner-friendly):
+
+0) If the compiler bundle has preflight errors: fix those first (export would have been blocked).
+1) If a PC cannot get an IP address:
+   - Check DHCP pools on the site router (validation -> DHCP section)
+   - Check access VLAN on the switchport (addressing/vlan-plan.csv + switch access configs)
+2) If PCs in the same VLAN cannot ping their gateway:
+   - Check cabling PC<->Switch and Router<->Switch
+   - Check access VLAN on the PC port
+3) If inter-VLAN ping fails inside a site:
+   - Check trunk allows all VLANs (show interfaces trunk vs expected-outputs)
+   - Check router subinterfaces exist and are up
+4) If cross-site ping fails (hq_branch_wan only):
+   - Check WAN cabling matches wan/wan-port-map.csv
+   - Check OSPF neighbors and OSPF routes
+
+Checklist items (with expected-outputs files):
+
+[Identity & Cabling]
+- wan_port_map_matches: WAN switch port map matches branch identities
+  Device: S_WAN
+  Commands: show interfaces status
+  Expected: validation/expected-outputs/S_WAN_show-interfaces-status.txt
+
+[VLAN & Trunk Checks]
+- S_HQ_vlans_present: VLANs exist on S_HQ
+  Device: S_HQ
+  Commands: show vlan brief
+  Expected: validation/expected-outputs/S_HQ_show-vlan-brief.txt
+- S_HQ_trunk_allows_all_role_vlans: Trunk allows all role VLANs on S_HQ
+  Device: S_HQ
+  Commands: show interfaces trunk
+  Expected: validation/expected-outputs/S_HQ_show-interfaces-trunk.txt
+- S_BR1_vlans_present: VLANs exist on S_BR1
+  Device: S_BR1
+  Commands: show vlan brief
+  Expected: validation/expected-outputs/S_BR1_show-vlan-brief.txt
+- S_BR1_trunk_allows_all_role_vlans: Trunk allows all role VLANs on S_BR1
+  Device: S_BR1
+  Commands: show interfaces trunk
+  Expected: validation/expected-outputs/S_BR1_show-interfaces-trunk.txt
+- S_BR2_vlans_present: VLANs exist on S_BR2
+  Device: S_BR2
+  Commands: show vlan brief
+  Expected: validation/expected-outputs/S_BR2_show-vlan-brief.txt
+- S_BR2_trunk_allows_all_role_vlans: Trunk allows all role VLANs on S_BR2
+  Device: S_BR2
+  Commands: show interfaces trunk
+  Expected: validation/expected-outputs/S_BR2_show-interfaces-trunk.txt
+
+[DHCP Checks]
+- R_HQ_dhcp_pools_exist: DHCP pools exist on R_HQ
+  Device: R_HQ
+  Commands: show ip dhcp pool
+  Expected: validation/expected-outputs/R_HQ_show-ip-dhcp-pool.txt
+- R_BR1_dhcp_pools_exist: DHCP pools exist on R_BR1
+  Device: R_BR1
+  Commands: show ip dhcp pool
+  Expected: validation/expected-outputs/R_BR1_show-ip-dhcp-pool.txt
+- R_BR2_dhcp_pools_exist: DHCP pools exist on R_BR2
+  Device: R_BR2
+  Commands: show ip dhcp pool
+  Expected: validation/expected-outputs/R_BR2_show-ip-dhcp-pool.txt
+
+[OSPF Checks]
+- R_HQ_ospf_neighbors: OSPF neighbors are FULL on R_HQ
+  Device: R_HQ
+  Commands: show ip ospf neighbor
+  Expected: validation/expected-outputs/R_HQ_show-ip-ospf-neighbor.txt
+- R_HQ_ospf_routes: OSPF routes include remote VLANs on R_HQ
+  Device: R_HQ
+  Commands: show ip route ospf
+  Expected: validation/expected-outputs/R_HQ_show-ip-route-ospf.txt
+- R_BR1_ospf_neighbors: OSPF neighbors are FULL on R_BR1
+  Device: R_BR1
+  Commands: show ip ospf neighbor
+  Expected: validation/expected-outputs/R_BR1_show-ip-ospf-neighbor.txt
+- R_BR1_ospf_routes: OSPF routes include remote VLANs on R_BR1
+  Device: R_BR1
+  Commands: show ip route ospf
+  Expected: validation/expected-outputs/R_BR1_show-ip-route-ospf.txt
+- R_BR2_ospf_neighbors: OSPF neighbors are FULL on R_BR2
+  Device: R_BR2
+  Commands: show ip ospf neighbor
+  Expected: validation/expected-outputs/R_BR2_show-ip-ospf-neighbor.txt
+- R_BR2_ospf_routes: OSPF routes include remote VLANs on R_BR2
+  Device: R_BR2
+  Commands: show ip route ospf
+  Expected: validation/expected-outputs/R_BR2_show-ip-route-ospf.txt
+
+[Ping Scoreboard]
+- execute_ping_matrix: Execute ping matrix
+  Device: PC

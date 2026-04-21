@@ -1,0 +1,3 @@
+show interfaces status
+Expected key lines:
+- Fa0/1 connected (trunk to router)

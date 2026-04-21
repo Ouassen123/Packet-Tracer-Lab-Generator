@@ -1,0 +1,3 @@
+show ip route ospf
+Expected key lines:
+- No remote O routes are expected in a single-router lab

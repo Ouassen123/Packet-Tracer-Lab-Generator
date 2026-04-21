@@ -1,0 +1,23 @@
+Build a standalone Windows app (offline runnable)
+
+Prereqs (build machine only):
+- Python 3.10+
+- PyQt6
+- PyInstaller
+
+Install deps:
+- python -m pip install PyQt6
+- python -m pip install pyinstaller
+
+Build (one-folder distribution):
+- python -m PyInstaller --clean ptgui.spec
+
+Output:
+- dist\PacketTracerLabGenerator\PacketTracerLabGenerator.exe
+
+Run:
+- dist\PacketTracerLabGenerator\PacketTracerLabGenerator.exe
+
+Notes:
+- This is a one-folder build (recommended for reliability with Qt).
+- The app writes bundles to the selected output folder.

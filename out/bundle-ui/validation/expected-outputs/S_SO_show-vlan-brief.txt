@@ -1,0 +1,4 @@
+show vlan brief
+Expected key lines:
+- 10 VLAN1
+- 20 VLAN2

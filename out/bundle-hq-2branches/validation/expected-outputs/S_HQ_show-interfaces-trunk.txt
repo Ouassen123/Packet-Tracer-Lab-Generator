@@ -1,0 +1,4 @@
+show interfaces trunk
+Expected key lines:
+- Fa0/1 is trunking
+- Allowed VLANs: 10,20,30

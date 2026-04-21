@@ -1,0 +1,191 @@
+{
+  "context": {
+    "branches": 0,
+    "family": "small_office",
+    "ospf": {
+      "area": 0,
+      "process_id": 1
+    },
+    "wan_subnet": ""
+  },
+  "meta": {
+    "generated_at": "2026-04-17T11:56:42Z",
+    "lab_id": "lab-11ff3bfaf258",
+    "lab_name": "Small Office (Roles->VLAN, RoaS, DHCP, OSPF)",
+    "seed": 7,
+    "version": "0.1"
+  },
+  "sections": [
+    {
+      "id": "identity_cabling",
+      "items": [
+        {
+          "commands": [
+            "show interfaces status"
+          ],
+          "common_failures": [
+            "Wrong cable/port for trunk"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_SO_show-interfaces-status.txt"
+          ],
+          "id": "small_office_trunk_link",
+          "next_steps": [
+            "Verify cabling against topology/links.csv"
+          ],
+          "title": "Router-to-switch trunk link is connected",
+          "where_to_run": {
+            "device": "S_SO",
+            "type": "switch"
+          },
+          "why_it_matters": "If the trunk link is down, VLANs and router-on-a-stick will not work."
+        }
+      ],
+      "title": "Identity & Cabling"
+    },
+    {
+      "id": "vlan_trunk",
+      "items": [
+        {
+          "commands": [
+            "show vlan brief"
+          ],
+          "common_failures": [
+            "VLAN not created"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_SO_show-vlan-brief.txt"
+          ],
+          "id": "S_SO_vlans_present",
+          "next_steps": [
+            "Compare against addressing/role-vlan-mapping.csv"
+          ],
+          "title": "VLANs exist on S_SO",
+          "where_to_run": {
+            "device": "S_SO",
+            "type": "switch"
+          },
+          "why_it_matters": "If VLANs are missing, access ports will not segment roles correctly."
+        },
+        {
+          "commands": [
+            "show interfaces trunk"
+          ],
+          "common_failures": [
+            "Allowed VLAN list missing a required VLAN"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/S_SO_show-interfaces-trunk.txt"
+          ],
+          "id": "S_SO_trunk_allows_all_role_vlans",
+          "next_steps": [
+            "Compare against addressing/trunk-plan.csv and addressing/vlan-plan.csv"
+          ],
+          "title": "Trunk allows all role VLANs on S_SO",
+          "where_to_run": {
+            "device": "S_SO",
+            "type": "switch"
+          },
+          "why_it_matters": "Missing VLANs on the trunk breaks router-on-a-stick inter-VLAN routing."
+        }
+      ],
+      "title": "VLAN & Trunk Checks"
+    },
+    {
+      "id": "dhcp",
+      "items": [
+        {
+          "commands": [
+            "show ip dhcp pool"
+          ],
+          "common_failures": [
+            "Wrong pool network or excluded range"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_SO_show-ip-dhcp-pool.txt"
+          ],
+          "id": "R_SO_dhcp_pools_exist",
+          "next_steps": [
+            "Compare against addressing/ip-plan.csv"
+          ],
+          "title": "DHCP pools exist on R_SO",
+          "where_to_run": {
+            "device": "R_SO",
+            "type": "router"
+          },
+          "why_it_matters": "PCs are DHCP-only in v0. If DHCP fails, hosts cannot communicate."
+        }
+      ],
+      "title": "DHCP Checks"
+    },
+    {
+      "id": "ospf",
+      "items": [
+        {
+          "commands": [
+            "show ip ospf neighbor"
+          ],
+          "common_failures": [
+            "OSPF process not running",
+            "Missing OSPF network statement"
+          ],
+          "expected_output_files": [
+            "validation/expected-outputs/R_SO_show-ip-ospf-neighbor.txt"
+          ],
+          "id": "R_SO_ospf_configured",
+          "next_steps": [
+            "Compare against plans.ospf_plan in lab.json"
+          ],
+          "title": "OSPF is configured on R_SO (0 neighbors expected)",
+          "where_to_run": {
+            "device": "R_SO",
+            "type": "router"
+          },
+          "why_it_matters": "In a single-router lab, OSPF is only used to practice the workflow; no neighbors are expected."
+        },
+        {
+          "commands": [
+            "show ip route ospf"
+          ],
+          "common_failures": [],
+          "expected_output_files": [
+            "validation/expected-outputs/R_SO_show-ip-route-ospf.txt"
+          ],
+          "id": "R_SO_ospf_routes_expected_empty",
+          "next_steps": [],
+          "title": "No remote OSPF routes are expected on R_SO",
+          "where_to_run": {
+            "device": "R_SO",
+            "type": "router"
+          },
+          "why_it_matters": "Single-router lab: an empty OSPF route table is normal."
+        }
+      ],
+      "title": "OSPF Checks"
+    },
+    {
+      "id": "ping_scoreboard",
+      "items": [
+        {
+          "commands": [],
+          "common_failures": [
+            "Wrong VLAN on access port",
+            "Default gateway incorrect"
+          ],
+          "expected_output_files": [],
+          "id": "execute_ping_matrix",
+          "next_steps": [
+            "Use validation/ping-matrix.csv"
+          ],
+          "title": "Execute ping matrix",
+          "where_to_run": {
+            "device": "PC",
+            "type": "pc"
+          },
+          "why_it_matters": "Validates end-to-end connectivity (VLAN, DHCP, OSPF)."
+        }
+      ],
+      "title": "Ping Scoreboard"
+    }
+  ]
+}

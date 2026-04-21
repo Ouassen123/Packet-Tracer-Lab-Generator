@@ -1,0 +1,13 @@
+hostname S_BR2
+
+vlan 10
+ name HR
+ exit
+
+vlan 20
+ name IT
+ exit
+
+vlan 30
+ name SALES
+ exit

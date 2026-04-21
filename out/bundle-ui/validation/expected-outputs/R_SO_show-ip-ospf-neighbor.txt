@@ -1,0 +1,4 @@
+show ip ospf neighbor
+Expected key lines:
+- Router ID: 1.1.1.1
+- Expected neighbor count: 0 (single-router lab)

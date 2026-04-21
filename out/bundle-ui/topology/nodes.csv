@@ -1,0 +1,11 @@
+name,type,model
+R_SO,router,Cisco 1941
+S_SO,switch,Cisco 2960
+PC_SO_VLAN1_01,pc,PC-PT
+PC_SO_VLAN1_02,pc,PC-PT
+PC_SO_VLAN1_03,pc,PC-PT
+PC_SO_VLAN1_04,pc,PC-PT
+PC_SO_VLAN2_01,pc,PC-PT
+PC_SO_VLAN2_02,pc,PC-PT
+PC_SO_VLAN2_03,pc,PC-PT
+PC_SO_VLAN2_04,pc,PC-PT

@@ -1,0 +1,4 @@
+site,router,router_iface,wan_switch,wan_switch_port,wan_ip,wan_subnet
+HQ,R_HQ,G0/1,S_WAN,Fa0/1,10.254.0.1,10.254.0.0/24
+BR1,R_BR1,G0/1,S_WAN,Fa0/2,10.254.0.2,10.254.0.0/24
+BR2,R_BR2,G0/1,S_WAN,Fa0/3,10.254.0.3,10.254.0.0/24

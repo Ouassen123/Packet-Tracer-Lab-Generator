@@ -1,0 +1,19 @@
+hostname S_BR1
+
+vlan 10
+ name HR
+ exit
+
+vlan 20
+ name IT
+ exit
+
+vlan 30
+ name SALES
+ exit
+
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+ exit
